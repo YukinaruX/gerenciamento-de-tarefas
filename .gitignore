@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Local server logs / temp configurations
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.system_generated/
+.DS_Store
+Thumbs.db

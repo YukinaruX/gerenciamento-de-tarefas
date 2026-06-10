@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Gerenciador de Tarefas</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/tasks.css">
+</head>
+<body>
+
+  <!-- Main App Container -->
+  <div id="app-container">
+    
+    <!-- ==========================================
+         1. AUTHENTICATION VIEW (Login / Register)
+         ========================================== -->
+    <section id="auth-view" class="auth-wrapper view-section active">
+      <!-- Glow background gradients -->
+      <div class="auth-bg-gradient auth-bg-gradient-1"></div>
+      <div class="auth-bg-gradient auth-bg-gradient-2"></div>
+      
+      <div class="auth-card scale-in">
+        <div class="auth-header">
+          <div class="auth-logo">✓</div>
+          <h1 class="auth-title" id="auth-card-title">Entrar no Sistema</h1>
+          <p class="auth-subtitle" id="auth-card-subtitle">Bem-vindo de volta! Por favor, insira seus dados</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-identity">E-mail ou Usuário</label>
+            <input type="text" id="login-identity" class="form-control" placeholder="usuario@email.com ou nome_usuario">
+            <span class="form-error-msg"></span>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="login-password">Senha</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            Entrar
+          </button>
+          
+          <div class="auth-footer">
+            <span>Não tem uma conta?</span>
+            <button id="to-register-btn" class="btn btn-link">Cadastre-se</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Nome Completo</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Ex: João Silva">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Endereço de E-mail</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="joao@email.com">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-username">Nome de Usuário</label>
+            <input type="text" id="reg-username" class="form-control" placeholder="joaosilva">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Senha (mín. 6 caracteres)</label>
+            <input type="password" id="reg-password" class="form-control" placeholder="••••••••">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm-password">Confirmar Senha</label>
+            <input type="password" id="reg-confirm-password" class="form-control" placeholder="••••••••">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            Criar Conta e Acessar
+          </button>
+          
+          <div class="auth-footer">
+            <span>Já possui uma conta?</span>
+            <button id="to-login-btn" class="btn btn-link">Entrar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. MAIN WORKSPACE VIEW (Dashboard / Tasks)
+         ========================================== -->
+    <section id="app-view" class="dashboard-layout view-section">
+      
+      <!-- Mobile sidebar overlay -->
+      <div id="mobile-overlay" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 15;"></div>
+
+      <!-- App Sidebar -->
+      <aside class="app-sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-icon">✓</div>
+          <span>TaskFlow</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-view="dashboard-view">
+            <!-- Home Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9"></rect>
+              <rect x="14" y="3" width="7" height="5"></rect>
+              <rect x="14" y="12" width="7" height="9"></rect>
+              <rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+            Dashboard
+          </a>
+          
+          <a href="#" class="nav-item" data-view="tasks-view">
+            <!-- Checklist Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            Minhas Tarefas
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="#" class="nav-item" id="logout-btn" style="color: var(--danger);">
+            <!-- Logout Icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Sair
+          </a>
+        </div>
+      </aside>
+
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="mobile-menu-btn" id="menu-btn">☰</div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--info)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Área de Trabalho</h2>
+        </div>
+        
+        <div class="header-right">
+          <!-- Light/Dark Switcher -->
+          <button class="theme-toggle-btn" id="theme-toggle" title="Alterar Tema">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          
+          <!-- User Profile Details -->
+          <div class="user-profile">
+            <div class="avatar" id="avatar-text">U</div>
+            <div class="profile-info">
+              <span class="profile-name" id="profile-name-text">Usuário</span>
+              <span class="profile-role" id="profile-role-text">@usuario</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Contents -->
+      <main class="app-main">
+        
+        <!-- 2.1 DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-section active dashboard-container fade-in">
+          <div>
+            <h1 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem;">Painel de Controle</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Monitore suas metas e produtividade em tempo real.</p>
+          </div>
+
+          <!-- Stats Deck -->
+          <div class="stats-grid">
+            <div class="stat-card stat-primary fade-in">
+              <div class="stat-icon">📂</div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total-value">0</span>
+                <span class="stat-label">Total de Tarefas</span>
+              </div>
+            </div>
+            
+            <div class="stat-card stat-success fade-in">
+              <div class="stat-icon">✓</div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-completed-value">0</span>
+                <span class="stat-label">Concluídas</span>
+              </div>
+            </div>
+
+            <div class="stat-card stat-warning fade-in">
+              <div class="stat-icon">⚡</div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-pending-value">0</span>
+                <span class="stat-label">Pendentes</span>
+              </div>
+            </div>
+
+            <div class="stat-card stat-danger fade-in">
+              <div class="stat-icon">⚠️</div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-overdue-value">0</span>
+                <span class="stat-label">Atrasadas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid Section (Charts & Tasks list) -->
+          <div class="dashboard-sections">
+            
+            <!-- Left Panel (Charts) -->
+            <div class="dash-card charts-container">
+              <h3 class="dash-card-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                  <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                </svg>
+                Metas & Prioridades
+              </h3>
+              
+              <div class="chart-wrapper">
+                <!-- SVG circular tracker -->
+                <div class="progress-chart-container">
+                  <svg width="140" height="140" class="progress-ring">
+                    <circle class="progress-ring-circle-bg" stroke-width="7" fill="transparent" r="54" cx="70" cy="70"/>
+                    <circle id="progress-ring-circle" class="progress-ring-circle" stroke-width="7" fill="transparent" r="54" cx="70" cy="70"/>
+                  </svg>
+                  <div class="progress-chart-text">
+                    <span class="progress-chart-percent" id="progress-percent-text">0%</span>
+                    <span class="progress-chart-label">Concluído</span>
+                  </div>
+                </div>
+
+                <!-- Priority lists tracker -->
+                <div class="priority-list">
+                  <!-- High Prio bar -->
+                  <div class="priority-item">
+                    <div class="priority-label-group">
+                      <span class="priority-indicator indicator-high"></span>
+                      <span>Alta</span>
+                    </div>
+                    <div class="priority-bar-wrapper">
+                      <div class="priority-bar-fill indicator-high" id="prio-high-bar-fill"></div>
+                    </div>
+                    <span class="priority-count" id="prio-high-count">0</span>
+                  </div>
+
+                  <!-- Medium Prio bar -->
+                  <div class="priority-item">
+                    <div class="priority-label-group">
+                      <span class="priority-indicator indicator-medium"></span>
+                      <span>Média</span>
+                    </div>
+                    <div class="priority-bar-wrapper">
+                      <div class="priority-bar-fill indicator-medium" id="prio-medium-bar-fill"></div>
+                    </div>
+                    <span class="priority-count" id="prio-medium-count">0</span>
+                  </div>
+
+                  <!-- Low Prio bar -->
+                  <div class="priority-item">
+                    <div class="priority-label-group">
+                      <span class="priority-indicator indicator-low"></span>
+                      <span>Baixa</span>
+                    </div>
+                    <div class="priority-bar-wrapper">
+                      <div class="priority-bar-fill indicator-low" id="prio-low-bar-fill"></div>
+                    </div>
+                    <span class="priority-count" id="prio-low-count">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel (Upcoming Tasks list) -->
+            <div class="dash-card">
+              <h3 class="dash-card-title">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Prazos Urgentes
+              </h3>
+              <div class="mini-task-list" id="upcoming-tasks-list">
+                <!-- Dynamic injected mini cards -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.2 TASKS BOARD VIEW -->
+        <section id="tasks-view" class="view-section tasks-container fade-in">
+          <div>
+            <h1 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem;">Minhas Tarefas</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Organize suas atividades diárias com facilidade.</p>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="tasks-toolbar">
+            <div class="toolbar-row-top">
+              <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="task-search" class="search-input" placeholder="Buscar tarefas pelo título ou descrição...">
+              </div>
+              
+              <div class="toolbar-actions">
+                <!-- Display toggle -->
+                <button class="theme-toggle-btn active" id="grid-view-btn" title="Exibição em Grade">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </button>
+                <button class="theme-toggle-btn" id="list-view-btn" title="Exibição em Lista">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                  </svg>
+                </button>
+                
+                <!-- Create task -->
+                <button class="btn btn-primary" id="add-task-btn">
+                  <span>+</span> Nova Tarefa
+                </button>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="toolbar-row-filters">
+              <div class="filter-group">
+                <label class="form-label" style="margin-bottom: 0;" for="filter-status">Status:</label>
+                <select id="filter-status" class="filter-select">
+                  <option value="all">Todos</option>
+                  <option value="pending">Pendente</option>
+                  <option value="in-progress">Em Andamento</option>
+                  <option value="completed">Concluída</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="form-label" style="margin-bottom: 0;" for="filter-priority">Prioridade:</label>
+                <select id="filter-priority" class="filter-select">
+                  <option value="all">Todas</option>
+                  <option value="high">Alta</option>
+                  <option value="medium">Média</option>
+                  <option value="low">Baixa</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label class="form-label" style="margin-bottom: 0;" for="filter-category">Categoria:</label>
+                <select id="filter-category" class="filter-select">
+                  <option value="all">Todas</option>
+                  <option value="work">Trabalho</option>
+                  <option value="personal">Pessoal</option>
+                  <option value="shopping">Compras</option>
+                  <option value="fitness">Saúde</option>
+                  <option value="education">Estudo</option>
+                  <option value="other">Outros</option>
+                </select>
+              </div>
+
+              <div class="filter-group" style="margin-left: auto;">
+                <label class="form-label" style="margin-bottom: 0;" for="sort-tasks">Ordenar:</label>
+                <select id="sort-tasks" class="filter-select">
+                  <option value="due-asc">Prazo (Mais próximo)</option>
+                  <option value="due-desc">Prazo (Mais distante)</option>
+                  <option value="priority-desc">Prioridade (Alta -> Baixa)</option>
+                  <option value="priority-asc">Prioridade (Baixa -> Alta)</option>
+                  <option value="title-asc">Título (A-Z)</option>
+                  <option value="title-desc">Título (Z-A)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks Display Board (Grid/List content loaded by JavaScript) -->
+          <div id="tasks-container-list" class="tasks-display">
+            <!-- Dynamic task card elements -->
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <!-- ==========================================
+       3. SYSTEM MODALS (Create/Edit Dialogs)
+       ========================================== -->
+  
+  <!-- Task Dialog Overlay -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-task-title">Nova Tarefa</h3>
+        <span class="modal-close-btn">&times;</span>
+      </div>
+      
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id" value="">
+        
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="task-title">Título da Tarefa *</label>
+            <input type="text" id="task-title" class="form-control" placeholder="O que você precisa fazer?" required maxlength="80">
+            <span class="form-error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-desc">Descrição</label>
+            <textarea id="task-desc" class="form-control" rows="3" placeholder="Detalhes adicionais (opcional)" style="resize: vertical;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-due-date">Prazo de Entrega</label>
+            <input type="date" id="task-due-date" class="form-control">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="task-priority">Prioridade</label>
+              <select id="task-priority" class="form-control">
+                <option value="low">Baixa</option>
+                <option value="medium" selected>Média</option>
+                <option value="high">Alta</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="task-category">Categoria</label>
+              <select id="task-category" class="form-control">
+                <option value="work" selected>Trabalho</option>
+                <option value="personal">Pessoal</option>
+                <option value="shopping">Compras</option>
+                <option value="fitness">Saúde</option>
+                <option value="education">Estudo</option>
+                <option value="other">Outros</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-status">Status</label>
+            <select id="task-status" class="form-control">
+              <option value="pending" selected>Pendente</option>
+              <option value="in-progress">Em Andamento</option>
+              <option value="completed">Concluída</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Entry JavaScript SPA module -->
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

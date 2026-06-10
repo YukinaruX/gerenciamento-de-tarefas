@@ -1,0 +1,106 @@
+/* assets/css/variables.css */
+
+:root {
+  /* Common Brand Colors */
+  --primary: hsl(250, 70%, 55%);
+  --primary-hover: hsl(250, 70%, 48%);
+  --primary-light: rgba(99, 102, 241, 0.15);
+  
+  --success: hsl(145, 65%, 45%);
+  --success-hover: hsl(145, 65%, 38%);
+  --success-light: rgba(16, 185, 129, 0.15);
+  
+  --warning: hsl(35, 90%, 55%);
+  --warning-hover: hsl(35, 90%, 48%);
+  --warning-light: rgba(245, 158, 11, 0.15);
+  
+  --danger: hsl(0, 75%, 55%);
+  --danger-hover: hsl(0, 75%, 48%);
+  --danger-light: rgba(239, 68, 68, 0.15);
+  
+  --info: hsl(195, 80%, 50%);
+  --info-hover: hsl(195, 80%, 42%);
+  --info-light: rgba(6, 182, 212, 0.15);
+
+  /* Categories HSL Colors */
+  --cat-work: hsl(210, 80%, 55%);
+  --cat-work-light: rgba(59, 130, 246, 0.15);
+  
+  --cat-personal: hsl(300, 60%, 50%);
+  --cat-personal-light: rgba(217, 70, 239, 0.15);
+  
+  --cat-shopping: hsl(25, 85%, 55%);
+  --cat-shopping-light: rgba(249, 115, 22, 0.15);
+  
+  --cat-fitness: hsl(160, 60%, 45%);
+  --cat-fitness-light: rgba(16, 185, 129, 0.15);
+  
+  --cat-education: hsl(270, 65%, 55%);
+  --cat-education-light: rgba(139, 92, 246, 0.15);
+
+  --cat-other: hsl(180, 50%, 45%);
+  --cat-other-light: rgba(20, 184, 166, 0.15);
+
+  /* Layout and Styling Tokens */
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+  --border-radius-full: 9999px;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --header-height: 70px;
+  --sidebar-width: 260px;
+}
+
+/* Light Theme Variables */
+:root[data-theme="light"] {
+  --bg-primary: hsl(210, 20%, 97%);
+  --bg-secondary: hsl(0, 0%, 100%);
+  --bg-tertiary: hsl(210, 20%, 93%);
+  --bg-hover: hsl(210, 20%, 90%);
+  
+  --text-primary: hsl(220, 15%, 15%);
+  --text-secondary: hsl(220, 15%, 40%);
+  --text-muted: hsl(220, 10%, 60%);
+  
+  --border-color: hsl(210, 14%, 88%);
+  --border-focus: hsl(250, 70%, 55%);
+  
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 35px rgba(0, 0, 0, 0.08);
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  
+  --chart-track: hsl(210, 20%, 90%);
+}
+
+/* Dark Theme Variables */
+:root[data-theme="dark"] {
+  --bg-primary: hsl(222, 25%, 8%);
+  --bg-secondary: hsl(222, 25%, 12%);
+  --bg-tertiary: hsl(222, 25%, 16%);
+  --bg-hover: hsl(222, 20%, 20%);
+  
+  --text-primary: hsl(210, 20%, 96%);
+  --text-secondary: hsl(210, 15%, 72%);
+  --text-muted: hsl(210, 10%, 52%);
+  
+  --border-color: hsl(222, 20%, 18%);
+  --border-focus: hsl(250, 70%, 65%);
+  
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 35px rgba(0, 0, 0, 0.45);
+  
+  --glass-bg: rgba(18, 22, 35, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  
+  --chart-track: hsl(222, 20%, 20%);
+}
